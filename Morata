@@ -1,0 +1,84 @@
+<?php
+// Function to generate chessboard
+function generateChessboard() {
+    echo '<div class="chessboard">';
+
+    // 8 rows and 8 columns
+    for ($row = 0; $row < 8; $row++) {
+        echo '<div class="row">';
+
+        for ($col = 0; $col < 8; $col++) {
+            // Check if the square is even or odd to determine color
+            if (($row + $col) % 2 == 0) {
+                // White square
+                echo '<div class="square white"></div>';
+            } else {
+                // Black square
+                echo '<div class="square black"></div>';
+            }
+        }
+
+        echo '</div>';
+    }
+
+    echo '</div>';
+}
+
+?>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chessboard</title>
+    <style>
+        /* General styles */
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #f4f4f4;
+        }
+
+        .chessboard {
+            display: grid;
+            grid-template-columns: repeat(8, 60px);
+            grid-template-rows: repeat(8, 60px);
+            gap: 0;
+            border: 2px solid #333;
+        }
+
+        .row {
+            display: flex;
+        }
+
+        .square {
+            width: 60px;
+            height: 60px;
+            border: 1px solid #bbb;
+        }
+
+        .white {
+            background-color: white;
+        }
+
+        .black {
+            background-color: #333;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Chessboard</h1>
+
+<?php
+// Generate the chessboard
+generateChessboard();
+?>
+
+</body>
+</html>
